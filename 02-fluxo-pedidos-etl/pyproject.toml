@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fluxo-pedidos-etl"
+version = "0.1.0"
+description = "Pipeline ETL de pedidos comerciais"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+fluxo-pedidos-etl = "fluxo_etl.run_pipeline:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

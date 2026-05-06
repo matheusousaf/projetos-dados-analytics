@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+.venv/
+venv/
+.tmp-tests/
+
+# Generated data
+*.sqlite
+*.db
+02-fluxo-pedidos-etl/data/processed/*.csv
+02-fluxo-pedidos-etl/data/processed/test_work/
+
+# Database backups and dumps
+*.bak
+*.trn
+*.dmp
+*.fbk
+*.backup
+
+# OS/editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

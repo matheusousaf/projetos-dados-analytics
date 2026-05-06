@@ -1,0 +1,55 @@
+pipeline: etl_pedidos_comerciais
+goal: carregar pedidos de ERP simulado para camada analitica
+parameters:
+  input_file: data/raw/pedidos_erp.csv
+  target_database: data/processed/pedidos_analytics.sqlite
+  export_dir: data/processed
+steps:
+  - name: ler_csv_pedidos
+    hop_transform: CSV File Input
+    output_fields:
+      - pedido_id
+      - item_seq
+      - data_pedido
+      - cliente_id
+      - cliente_nome
+      - cidade
+      - uf
+      - produto_id
+      - produto_nome
+      - categoria
+      - quantidade
+      - preco_unitario
+      - desconto_percentual
+      - status
+      - origem_sistema
+  - name: validar_campos
+    hop_transform: Data Validator
+    rules:
+      - pedido_id obrigatorio e inteiro
+      - item_seq obrigatorio e inteiro
+      - status em ABERTO, FATURADO, CANCELADO
+      - quantidade maior que zero
+      - desconto_percentual entre 0 e 100
+  - name: calcular_medidas
+    hop_transform: Calculator
+    formulas:
+      valor_bruto: quantidade * preco_unitario
+      valor_desconto: valor_bruto * desconto_percentual / 100
+      valor_liquido: valor_bruto - valor_desconto
+      mes_pedido: ano_mes(data_pedido)
+  - name: gravar_dimensoes
+    hop_transform: Table Output
+    targets:
+      - dim_clientes
+      - dim_produtos
+  - name: gravar_fato
+    hop_transform: Table Output
+    target: fato_pedidos
+  - name: exportar_relatorios
+    hop_transform: Text File Output
+    files:
+      - fato_pedidos.csv
+      - resumo_mensal.csv
+      - ranking_clientes.csv
+
